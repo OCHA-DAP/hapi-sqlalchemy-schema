@@ -23,7 +23,12 @@ from hapi_schema.utils.constraints import (
     population_constraint,
     reference_period_constraint,
 )
-from hapi_schema.utils.enums import Gender, build_enum_using_values
+from hapi_schema.utils.enums import (
+    Gender,
+    UnitOfMeasurement,
+    build_enum_using_values,
+)
+from hapi_schema.utils.hdm import HDM_ENABLED
 from hapi_schema.utils.view_params import ViewParams
 from hapi_schema.views import get_admin2_case
 
@@ -53,6 +58,11 @@ class DBPopulation(Base):
     age_range: Mapped[str] = mapped_column(String(32), primary_key=True)
     min_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
     max_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
+    if HDM_ENABLED:
+        unit_of_measurement: Mapped[UnitOfMeasurement] = mapped_column(
+            build_enum_using_values(UnitOfMeasurement), nullable=True
+        )
+
     population: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
     reference_period_start: Mapped[datetime] = mapped_column(
         nullable=False, primary_key=True

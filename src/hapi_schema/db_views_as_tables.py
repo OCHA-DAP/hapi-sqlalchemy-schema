@@ -23,9 +23,12 @@ from hapi_schema.utils.enums import (
     PriceFlag,
     PriceType,
     RiskClass,
+    Statelessness,
+    UnitOfMeasurement,
     Version,
     build_enum_using_values,
 )
+from hapi_schema.utils.hdm import HDM_ENABLED
 
 
 class DBAdmin1VAT(Base):
@@ -374,6 +377,11 @@ class DBPopulationVAT(Base):
     age_range: Mapped[str] = mapped_column(String(32), primary_key=True)
     min_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
     max_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
+    if HDM_ENABLED:
+        unit_of_measurement: Mapped[UnitOfMeasurement] = mapped_column(
+            build_enum_using_values(UnitOfMeasurement), nullable=True
+        )
+
     population: Mapped[int] = mapped_column(Integer, index=True)
     reference_period_start: Mapped[datetime] = mapped_column(DateTime, primary_key=True)
     reference_period_end: Mapped[datetime] = mapped_column(DateTime, index=True)
@@ -467,6 +475,14 @@ class DBRefugeesVAT(Base):
     age_range: Mapped[str] = mapped_column(String(32), primary_key=True)
     min_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
     max_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
+    if HDM_ENABLED:
+        statelessness: Mapped[Statelessness] = mapped_column(
+            build_enum_using_values(Statelessness), nullable=True
+        )
+        unit_of_measurement: Mapped[UnitOfMeasurement] = mapped_column(
+            build_enum_using_values(UnitOfMeasurement), nullable=True
+        )
+
     population: Mapped[int] = mapped_column(Integer, index=True)
     reference_period_start: Mapped[datetime] = mapped_column(DateTime, primary_key=True)
     reference_period_end: Mapped[datetime] = mapped_column(DateTime, index=True)
@@ -509,6 +525,14 @@ class DBReturneesVAT(Base):
     age_range: Mapped[str] = mapped_column(String(32), primary_key=True)
     min_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
     max_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
+    if HDM_ENABLED:
+        statelessness: Mapped[Statelessness] = mapped_column(
+            build_enum_using_values(Statelessness), nullable=True
+        )
+        unit_of_measurement: Mapped[UnitOfMeasurement] = mapped_column(
+            build_enum_using_values(UnitOfMeasurement), nullable=True
+        )
+
     population: Mapped[int] = mapped_column(Integer, index=True)
     reference_period_start: Mapped[datetime] = mapped_column(DateTime, primary_key=True)
     reference_period_end: Mapped[datetime] = mapped_column(

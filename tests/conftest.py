@@ -44,6 +44,8 @@ from hapi_schema.db_sector import DBSector
 from hapi_schema.db_wfp_commodity import DBWFPCommodity
 from hapi_schema.db_wfp_market import DBWFPMarket
 from hapi_schema.utils.base import Base
+from hapi_schema.utils.hdm import HDM_ENABLED
+from hapi_schema.utils.hdm_mapping import translate_row
 from hapi_schema.views import prepare_hapi_views
 from sample_data.data_admin1 import data_admin1
 from sample_data.data_admin2 import data_admin2
@@ -70,6 +72,13 @@ from sample_data.data_returnees import data_returnees
 from sample_data.data_sector import data_sector
 from sample_data.data_wfp_commodity import data_wfp_commodity
 from sample_data.data_wfp_market import data_wfp_market
+
+
+def _hdm(rows):
+    """In HDM mode, translate sample rows and drop those with no HDM term"""
+    if not HDM_ENABLED:
+        return rows
+    return [r for r in map(translate_row, rows) if r is not None]
 
 
 @pytest.fixture(scope="session")
@@ -100,12 +109,12 @@ def session():
     session.execute(insert(DBFunding), data_funding)
     session.execute(insert(DBIDPs), data_idps)
     session.execute(insert(DBNationalRisk), data_national_risk)
-    session.execute(insert(DBPopulation), data_population)
+    session.execute(insert(DBPopulation), _hdm(data_population))
     session.execute(insert(DBOperationalPresence), data_operational_presence)
     session.execute(insert(DBPovertyRate), data_poverty_rate)
     session.execute(insert(DBRainfall), data_rainfall)
-    session.execute(insert(DBRefugees), data_refugees)
-    session.execute(insert(DBReturnees), data_returnees)
+    session.execute(insert(DBRefugees), _hdm(data_refugees))
+    session.execute(insert(DBReturnees), _hdm(data_returnees))
     session.execute(insert(DBFoodSecurity), data_food_security)
     session.execute(insert(DBFoodPrice), data_food_price)
     session.execute(insert(DBHumanitarianNeeds), data_humanitarian_needs)

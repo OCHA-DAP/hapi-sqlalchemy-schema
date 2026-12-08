@@ -27,8 +27,11 @@ from hapi_schema.utils.constraints import (
 from hapi_schema.utils.enums import (
     Gender,
     PopulationGroup,
+    Statelessness,
+    UnitOfMeasurement,
     build_enum_using_values,
 )
+from hapi_schema.utils.hdm import HDM_ENABLED
 from hapi_schema.utils.view_params import ViewParams
 
 
@@ -61,6 +64,14 @@ class DBReturnees(Base):
     age_range: Mapped[str] = mapped_column(String(32), primary_key=True)
     min_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
     max_age: Mapped[int] = mapped_column(Integer, nullable=True, index=True)
+    if HDM_ENABLED:
+        statelessness: Mapped[Statelessness] = mapped_column(
+            build_enum_using_values(Statelessness), nullable=True
+        )
+        unit_of_measurement: Mapped[UnitOfMeasurement] = mapped_column(
+            build_enum_using_values(UnitOfMeasurement), nullable=True
+        )
+
     population: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
     reference_period_start: Mapped[datetime] = mapped_column(primary_key=True)
     reference_period_end: Mapped[datetime] = mapped_column(nullable=False, index=True)

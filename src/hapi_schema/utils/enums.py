@@ -3,6 +3,8 @@ from typing import List, Type
 
 from sqlalchemy import Enum as SQLAlchemyEnum
 
+from hapi_schema.utils.hdm import HDM_ENABLED, build_hdm_enum
+
 """The two functions below create enums using the values rather than the keys"""
 
 
@@ -124,3 +126,14 @@ class Version(str, PythonEnum):
     FINAL = "final"
     FORECAST = "forecast"
     PRELIMINARY = "preliminary"
+
+
+Statelessness = None
+UnitOfMeasurement = None
+
+# HDM test mode: replace the enums above with ones built from the registry
+if HDM_ENABLED:
+    Gender = build_hdm_enum("Gender", "sex")
+    PopulationGroup = build_hdm_enum("PopulationGroup", "population-group")
+    Statelessness = build_hdm_enum("Statelessness", "statelessness")
+    UnitOfMeasurement = build_hdm_enum("UnitOfMeasurement", "unit-of-measurement")

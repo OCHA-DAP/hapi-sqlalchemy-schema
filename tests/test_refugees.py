@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from hdm_codes import FEMALE, REFUGEE
 from hdx.database import Database
 
 from hapi_schema.db_refugees import (
@@ -45,8 +46,8 @@ def test_min_age(run_constraints_test):
                 resource_hdx_id="62ad6e55-5f5d-4494-854c-4110687e9e25",
                 origin_location_ref=1,
                 asylum_location_ref=2,
-                population_group="REF",
-                gender="f",
+                population_group=REFUGEE,
+                gender=FEMALE,
                 age_range="children",
                 min_age=-5,
                 max_age=12,
@@ -67,8 +68,8 @@ def test_max_age(run_constraints_test):
                 resource_hdx_id="62ad6e55-5f5d-4494-854c-4110687e9e25",
                 origin_location_ref=1,
                 asylum_location_ref=2,
-                population_group="REF",
-                gender="f",
+                population_group=REFUGEE,
+                gender=FEMALE,
                 age_range="children",
                 min_age=5,
                 max_age=-1,
@@ -89,8 +90,8 @@ def test_population_positive(run_constraints_test):
                 resource_hdx_id="62ad6e55-5f5d-4494-854c-4110687e9e25",
                 origin_location_ref=1,
                 asylum_location_ref=2,
-                population_group="REF",
-                gender="f",
+                population_group=REFUGEE,
+                gender=FEMALE,
                 age_range="children",
                 min_age=5,
                 max_age=12,
@@ -111,8 +112,8 @@ def test_reference_period_constraint(run_constraints_test):
                 resource_hdx_id="62ad6e55-5f5d-4494-854c-4110687e9e25",
                 origin_location_ref=1,
                 asylum_location_ref=2,
-                population_group="REF",
-                gender="f",
+                population_group=REFUGEE,
+                gender=FEMALE,
                 age_range="children",
                 min_age=5,
                 max_age=12,
